@@ -34,6 +34,18 @@ explorer.exe "$(wslpath -w "$PWD/index.html")"
 
 ## Quick game checks
 
+To repeat a known win, count the cells starting at zero, left to right. Restart, then play **0 → 3 → 1 → 4 → 2**. X should win along the top row. The game checks the three positions on each possible winning line against the current player’s marker.
+
+```text
+Before                After
+0 │ 1 │ 2             X │ X │ X
+──┼───┼──             ──┼───┼──
+3 │ 4 │ 5             O │ O │
+──┼───┼──             ──┼───┼──
+6 │ 7 │ 8               │   │
+```
+
+
 | Try | Expected result |
 | --- | --- |
 | Select the same square twice. | The original mark stays in place, and the second attempt leaves the turn as it was. |
