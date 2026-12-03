@@ -102,3 +102,56 @@ const Game = (() => {
     // These are the four methods other code can call.
     return { start, play, getStatus, getBoard: gameboard.snapshot };
 })();
+
+// Run the display setup once and keep its variables inside this function.
+(() => {
+    const board = document.querySelector("#board");
+    const status = document.querySelector("#status");
+    const form = document.querySelector("#players");
+    const xInput = document.querySelector("#player-x");
+    const oInput = document.querySelector("#player-o");
+
+    // Create one button for each board index, from 0 through 8.
+    const squares = Array.from({ length: 9 }, (_, index) => {
+        const square = document.createElement("button");
+        square.type = "button";
+        square.className = "square";
+
+        square.addEventListener("click", () => {
+            // The top-left button calls Game.play(0), just like you did in Chrome.
+            // If Game accepts the move, update the display.
+            if (Game.play(index)) {
+                render();
+            }
+        });
+
+        board.append(square);
+        return square;
+    });
+
+    function render() {
+        // Read the current board. The Game object still owns the marks.
+        const cells = Game.getBoard();
+
+        squares.forEach((square, index) => {
+            const marker = cells[index];
+            square.textContent = marker;
+            square.dataset.marker = marker;
+            square.setAttribute("aria-label", `Square ${index + 1}: ${marker || "empty"}`);
+        });
+
+        // Show the same turn or result you used to get from the Console.
+        status.textContent = Game.getStatus();
+    }
+
+    form.addEventListener("submit", (event) => {
+        // Keep the page open, read both names, and start a fresh game.
+        event.preventDefault();
+        Game.start(xInput.value, oInput.value);
+        render();
+        squares[0].focus();
+    });
+
+    // Draw the empty board and first turn when the page opens.
+    render();
+})();

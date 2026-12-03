@@ -6,14 +6,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tic Tac Toe</title>
     <link rel="stylesheet" href="style.css">
-
-    <!-- Wait until the browser has parsed the page before running JavaScript. -->
     <script src="script.js" defer></script>
 </head>
 
 <body>
-    <h1>Tic Tac Toe</h1>
-    <p>Open DevTools to test the game rules.</p>
+    <main class="game">
+        <h1>Tic Tac Toe</h1>
+
+        <!-- The form lets us read both names when a new round starts. -->
+        <form id="players" class="players">
+            <label for="player-x">
+                Player X
+                <input id="player-x" placeholder="Player X" maxlength="24">
+            </label>
+
+            <label for="player-o">
+                Player O
+                <input id="player-o" placeholder="Player O" maxlength="24">
+            </label>
+
+            <button type="submit">Start / Restart</button>
+        </form>
+
+        <!-- JavaScript puts turn and result messages here. -->
+        <p id="status" role="status"></p>
+
+        <!-- JavaScript adds all nine square buttons inside this div. -->
+        <div id="board" class="board" role="group" aria-label="Tic Tac Toe board"></div>
+    </main>
 </body>
 
 </html>

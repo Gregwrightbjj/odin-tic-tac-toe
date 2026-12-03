@@ -1,0 +1,65 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #edf2ef;
+    color: #18382f;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.game {
+    /* Keep the game centered and give it room on smaller screens. */
+    width: min(30rem, calc(100% - 2rem));
+    margin: 2rem auto;
+}
+
+.players {
+    /* Place the name fields and restart button next to one another. */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+}
+
+.players label {
+    /* Put the input below its label. */
+    display: grid;
+    gap: 0.25rem;
+    flex: 1 1 9rem;
+}
+
+input,
+button {
+    padding: 0.5rem;
+    border: 1px solid #78938a;
+    border-radius: 0.4rem;
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.board {
+    /* Nine buttons in three equal columns produce three rows. */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.square {
+    /* Keep every button square and center the X or O. */
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: #18382f;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.square[data-marker="O"] {
+    color: #985019;
+}
