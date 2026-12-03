@@ -21,7 +21,7 @@ The status above the board shows whose turn it is or the final result. Choosing 
 - **Display** connects the nine buttons and the player form to the game rules. It updates the same buttons throughout the round, so keyboard focus stays on the selected square when a move is accepted.
 - **CSS Grid** arranges the squares into three equal columns. Flexbox lets the name fields and restart button wrap on smaller screens.
 
-The game rules were built and checked in the browser Console before the clickable board was connected.
+Play the finished game with the buttons on the page or use **Tab** to move between squares and **Space** or **Enter** to select one. The Console was used to test the rules during development.
 
 ## Run it locally
 
@@ -34,7 +34,7 @@ explorer.exe "$(wslpath -w "$PWD/index.html")"
 
 ## Quick game checks
 
-To repeat a known win, count the cells starting at zero, left to right. Restart, then play **0 → 3 → 1 → 4 → 2**. X should win along the top row. The game checks the three positions on each possible winning line against the current player’s marker.
+To repeat a known win, count the cells starting at zero, left to right. Restart, then play **0 → 3 → 1 → 4 → 2**. X should win along the top row. Restart before trying another sequence. The game checks the three positions on each possible winning line against the current player’s marker.
 
 ```text
 Before                After
@@ -50,5 +50,6 @@ Before                After
 | --- | --- |
 | Select the same square twice. | The original mark stays in place, and the second attempt leaves the turn as it was. |
 | Complete three in a row. | The status names the winner, and the board stays as it is after further clicks. |
-| Fill the board without three in a row. | The status announces a draw. |
+| Click **0 → 1 → 2 → 4 → 3 → 5 → 7 → 6 → 8**. | The status announces a draw. |
+| Click **0 → 1 → 4 → 2 → 5 → 3 → 6 → 7 → 8**. | X wins along the main diagonal on the ninth move. |
 | Enter two names and restart. | All nine squares clear, and the status shows the X player’s new name. |
