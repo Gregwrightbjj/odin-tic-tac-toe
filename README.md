@@ -1,1 +1,42 @@
-# odin-tic-tac-toe
+# Odin Tic Tac Toe
+
+A two-player browser game built for The Odin Project’s JavaScript course. It uses plain HTML, CSS, and JavaScript to practice organizing game rules and page updates separately. [Odin project assignment](https://www.theodinproject.com/lessons/node-path-javascript-tic-tac-toe)
+
+**GitHub Pages** · [Play Tic Tac Toe](https://gregwrightbjj.github.io/odin-tic-tac-toe/)
+
+## How to play
+
+1. Enter player names if you want to use your own. Empty fields use **Player X** and **Player O**.
+2. Choose **Start / Restart** to apply the names and clear the board. X goes first.
+3. Take turns selecting an empty square. Three matching marks in a row, column, or diagonal win. A full board with no winning line is a draw.
+4. Choose **Start / Restart** to play another round.
+
+The status above the board shows whose turn it is or the final result. Choosing an occupied square keeps the current turn, and the board stops accepting moves when the round ends.
+
+## How the code works
+
+- **Gameboard** keeps the nine squares in a private array. Display code gets a copy to read, while the board itself decides whether a square can be marked.
+- **Player factory** creates a separate object for each player with a name and an X or O marker.
+- **Game controller** tracks whose turn it is, checks all eight winning lines, and resets the round. It checks for a win before a draw so a win on the ninth move still counts.
+- **Display** connects the nine buttons and the player form to the game rules. It updates the same buttons throughout the round, so keyboard focus stays on the selected square when a move is accepted.
+- **CSS Grid** arranges the squares into three equal columns. Flexbox lets the name fields and restart button wrap on smaller screens.
+
+The game rules were built and checked in the browser Console before the clickable board was connected.
+
+## Run it locally
+
+Open `index.html` in a browser. From the repository folder in WSL, you can use:
+
+```bash
+# Open this project's HTML file in the Windows browser.
+explorer.exe "$(wslpath -w "$PWD/index.html")"
+```
+
+## Quick game checks
+
+| Try | Expected result |
+| --- | --- |
+| Select the same square twice. | The original mark stays in place, and the second attempt leaves the turn as it was. |
+| Complete three in a row. | The status names the winner, and the board stays as it is after further clicks. |
+| Fill the board without three in a row. | The status announces a draw. |
+| Enter two names and restart. | All nine squares clear, and the status shows the X player’s new name. |
