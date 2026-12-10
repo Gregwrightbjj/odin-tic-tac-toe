@@ -28,7 +28,8 @@ Play the finished game with the buttons on the page or use **Tab** to move betwe
 Open `index.html` in a browser. From the repository folder in WSL, you can use:
 
 ```bash
-# Open this project's HTML file in the Windows browser.
+# Open index.html in Windows. Expect nine empty squares, name fields,
+# and the Start / Restart button.
 explorer.exe "$(wslpath -w "$PWD/index.html")"
 ```
 
