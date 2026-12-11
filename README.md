@@ -4,6 +4,10 @@ A two-player browser game built for The Odin Project’s JavaScript course. It u
 
 **GitHub Pages** · [Play Tic Tac Toe](https://gregwrightbjj.github.io/odin-tic-tac-toe/)
 
+## Visual walkthrough
+
+Click the center of a fresh board and watch the mark and turn label change together. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-tic-tac-toe.md)
+
 ## How to play
 
 1. Enter player names if you want to use your own. Empty fields use **Player X** and **Player O**.
