@@ -6,6 +6,12 @@ A two-player browser game built for The Odin Project’s JavaScript course. It u
 
 ## Visual walkthrough
 
+| Before clicking | After clicking the center |
+| --- | --- |
+| ![Empty board with Player X to move](docs/screenshots/tic-tac-toe-before-browser.png) | ![After clicking the center, the board shows X and Player O is next](docs/screenshots/tic-tac-toe-after-browser.png) |
+
+**How to read it.** Compare the center square and the status above the board. The click updates both.
+
 Click the center of a fresh board and watch the mark and turn label change together. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-tic-tac-toe.md)
 
 ## How to play
