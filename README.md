@@ -1,4 +1,4 @@
-# Odin Tic Tac Toe
+# Project 09 · Odin Tic Tac Toe
 
 A two-player browser game built for The Odin Project’s JavaScript course. It uses plain HTML, CSS, and JavaScript to practice organizing game rules and page updates separately. [Odin project assignment](https://www.theodinproject.com/lessons/node-path-javascript-tic-tac-toe)
 
