@@ -33,6 +33,16 @@ The status above the board shows whose turn it is or the final result. Choosing 
 
 Play the finished game with the buttons on the page or use **Tab** to move between squares and **Space** or **Enter** to select one. The Console was used to test the rules during development.
 
+## Project files
+
+| File | What it does |
+| --- | --- |
+| `index.html` | Holds the name fields, turn message, and nine buttons. Each square has a number so JavaScript knows which spot you chose. |
+| `script.js` | Stores the board and the current player, checks wins and draws, and updates the page. |
+| `style.css` | Arranges the buttons in a three-by-three grid and makes the focused button easy to see. |
+
+**Try the connection.** On an empty board, click the center. It represents position `4` in the board’s list. JavaScript saves an X there, updates the center button, then tells you it’s O’s turn.
+
 ## Run it locally
 
 Open `index.html` in a browser. From the repository folder in WSL, you can use:
