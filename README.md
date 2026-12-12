@@ -64,3 +64,14 @@ Before                After
 | Click **0 → 1 → 2 → 4 → 3 → 5 → 7 → 6 → 8**. | The status announces a draw. |
 | Click **0 → 1 → 4 → 2 → 5 → 3 → 6 → 7 → 8**. | X wins along the main diagonal on the ninth move. |
 | Enter two names and restart. | All nine squares clear, and the status shows the X player’s new name. |
+
+**What you just did.** You checked that the browser and the game rules stay in sync. Clicking an empty square on a fresh board draws X and passes the turn to O. **Start / Restart** clears those marks so X can start the next game.
+
+## If you get stuck
+
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| Clicking the center on a new game leaves it blank. | The browser may not be sending the correct square to the game rules. | Check for a Console error and confirm the center cell sends index `4`. |
+| A click after a win does nothing. | The completed game blocks more moves. | Check that the winner is still shown, then choose **Start / Restart**. The board clears and X starts again. |
+
+**How to read it.** Start with an empty board. Watch both the square you click and the turn message, because a legal move changes both.
